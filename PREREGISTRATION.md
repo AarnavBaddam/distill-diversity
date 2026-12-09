@@ -66,6 +66,23 @@ Pairs: S = (R1-Qwen-7B, R1-Llama-8B), same teacher, different architecture. B = 
 - Robustness 3: by MATH level (1-2, 3, 4-5).
 - Robustness 4 (if time): a second seed for the two R1 students to measure within-model sampling noise, which bounds how high any between-model agreement can be.
 
+## Amendment v1.1 (2026-12-08, same evening, before any main-study output was inspected)
+
+At this point the only outputs that exist are the discarded R1-Qwen-7B pilot and R1-Qwen-7B items from the running 150-item pass. No pair statistic had been computed on real data.
+
+**Problem found while testing analyze.py on simulated data.** With only 5 other models, the leave-pair-out difficulty d_i is coarse (6 possible values). Two conditionally independent models still show r_adj of about 0.20 (`analyze.py --selftest`). The size of this bias depends on the two models' accuracies. S (two reasoning models, about 85-90%) and B (two instruct models, much weaker) differ a lot in accuracy, so S vs B is not a clean contrast. In one simulated null its mean was -0.038 (`sim_null_SB.py`), and the sign depends on the accuracies. A parametric-bootstrap null calibration was also tried, and it rejected a true null (p = 0.01), so it was dropped.
+
+**Fix: an anchored, architecture-matched contrast.** Fix one model (the anchor) and compare its error correlation with two partners of similar accuracy that differ only in teacher. Under the null, the coarse-difficulty bias then cancels. In simulation (n = 500, 300 replications, `sim_null.py`), the mean null DiD is 0.000 with matched accuracy, +0.005 when the partner is 5 points less accurate, and -0.006 when it is 4 points more accurate. The false-positive rate is 0.03 to 0.06 at a nominal 0.05.
+
+**Revised hypotheses** (H3 and H4 unchanged):
+- **H1 (primary).** Anchor = R1-Distill-Llama-8B. DiD = r(anchor, OpenThinker-7B) - r(anchor, OpenThinker3-7B) > 0. The two partners share the same base (Qwen2.5-7B-Instruct) and differ only in teacher: R1, which they share with the anchor, versus QwQ-32B.
+- **H2 (primary).** Same contrast, using the same-wrong-answer share.
+- **H1b (secondary, CI only).** r(anchor, R1-Qwen-7B) - r(anchor, OpenThinker3-7B).
+- **Original S vs B (secondary, CI only).** Reported with the warning above.
+- Holm correction across H1, H2 and H3, as before.
+
+**Power, stated honestly.** The simulated SD of the null DiD at n = 500 is about 0.08, so the minimum detectable effect is about 0.2 (80% power, one-sided 0.05). The 0.05 practical threshold is kept, but effects of that size cannot be detected with 7 models and 500 items. At n = 150 the SD is about 0.15.
+
 ## 8. Known limitations (stated in advance)
 
 - 4-bit quantization changes outputs slightly from the full-precision models.
