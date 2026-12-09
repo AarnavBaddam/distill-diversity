@@ -1,0 +1,4 @@
+﻿outputs/
+data/
+ollama_serve.log
+__pycache__/
