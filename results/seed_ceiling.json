@@ -1,0 +1,23 @@
+{
+  "r1_llama8b": {
+    "n": 150,
+    "r_adj_self": 0.3111,
+    "kappa_self": 0.6214,
+    "acc_seed0": 0.8867,
+    "acc_seed1": 0.8733
+  },
+  "ot1_7b": {
+    "n": 150,
+    "r_adj_self": 0.0931,
+    "kappa_self": 0.4578,
+    "acc_seed0": 0.8,
+    "acc_seed1": 0.78
+  },
+  "ot3_7b": {
+    "n": 112,
+    "r_adj_self": 0.5313,
+    "kappa_self": 0.7551,
+    "acc_seed0": 0.9464,
+    "acc_seed1": 0.9375
+  }
+}

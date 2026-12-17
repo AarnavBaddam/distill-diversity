@@ -1,0 +1,81 @@
+﻿items with all 7 models: 500
+{
+  "models": {
+    "r1_qwen7b": {
+      "accuracy": 0.93,
+      "truncation_rate": 0.026,
+      "mean_tokens": 3927
+    },
+    "r1_llama8b": {
+      "accuracy": 0.89,
+      "truncation_rate": 0.044,
+      "mean_tokens": 4065
+    },
+    "qwen_math7b_it": {
+      "accuracy": 0.834,
+      "truncation_rate": 0.02,
+      "mean_tokens": 899
+    },
+    "llama31_8b_it": {
+      "accuracy": 0.484,
+      "truncation_rate": 0.036,
+      "mean_tokens": 1158
+    },
+    "qwen25_7b_it": {
+      "accuracy": 0.754,
+      "truncation_rate": 0.006,
+      "mean_tokens": 702
+    },
+    "ot1_7b": {
+      "accuracy": 0.82,
+      "truncation_rate": 0.068,
+      "mean_tokens": 3047
+    },
+    "ot3_7b": {
+      "accuracy": 0.92,
+      "truncation_rate": 0.046,
+      "mean_tokens": 4971
+    }
+  },
+  "tests": {
+    "H1_DiD": {
+      "estimate": 0.0378,
+      "ci95": [
+        -0.1837,
+        0.2579
+      ],
+      "p_one_sided": 0.373,
+      "p_holm": 0.746,
+      "meets_practical_0.05": false
+    },
+    "H2_diff": {
+      "estimate": -0.0431,
+      "ci95": [
+        -0.188,
+        0.0854
+      ],
+      "p_one_sided": 0.736,
+      "p_holm": 0.746
+    },
+    "H3_diff": {
+      "estimate": null,
+      "note": "untestable (no eligible pairs/trios)"
+    },
+    "H1b_DiD": {
+      "estimate": -0.0596,
+      "ci95": [
+        -0.2657,
+        0.1468
+      ],
+      "secondary": true
+    },
+    "SB_DiD": {
+      "estimate": -0.0177,
+      "ci95": [
+        -0.1965,
+        0.1608
+      ],
+      "secondary": true
+    }
+  }
+}
