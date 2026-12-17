@@ -1,0 +1,20 @@
+{
+  "n_items": 500,
+  "label": "POST-HOC EXPLORATORY (Addendum A1)",
+  "X2_pooled_same_wrong": {
+    "estimate": -0.0123,
+    "ci95": [
+      -0.1041,
+      0.086
+    ],
+    "p_one_sided_uncorrected": 0.6135
+  },
+  "X3_trio_gain_adj": {
+    "estimate": 0.002,
+    "ci95": [
+      -0.0041,
+      0.0085
+    ],
+    "p_one_sided_uncorrected": 0.7355
+  }
+}
