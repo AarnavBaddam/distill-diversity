@@ -88,3 +88,13 @@ At this point the only outputs that exist are the discarded R1-Qwen-7B pilot and
 - 4-bit quantization changes outputs slightly from the full-precision models.
 - One benchmark (math, free-form). No multiple-choice distractor analysis in v1.
 - Prior work: Kim et al. 2025 (arXiv:2506.07962) report correlated errors driven by provider and architecture, and wrong-answer agreement, on leaderboard data. This study adds the controlled teacher-lineage contrast (S vs B, DiD) on generated reasoning outputs.
+
+## Addendum A1 (2026-12-17): POST-HOC EXPLORATORY analyses, written AFTER the primary results were seen
+
+Everything above stays unchanged and is still the confirmatory plan. The primary results stand as reported: H1 not supported (DiD +0.04, 95% CI [-0.18, 0.26], Holm p = 0.75), H2 not supported (-0.04, CI [-0.19, 0.09], Holm p = 0.75), and H3 untestable under the 3-point matching rule. The three most accurate models span 4 points (93, 92, 89%), and no other model is within 5 points of them.
+
+These two analyses were added after the results were known. They are labeled exploratory, carry no multiplicity correction, and are reported next to the primary results, never in place of them. Code is in `posthoc.py`.
+
+- **X2 (pooled same-wrong-answer).** Reason: the primary H2 rests on very few items where both models are wrong. This version pools all reasoning-model pairs. Same-teacher pairs are the three pairs among R1-Qwen, R1-Llama and OpenThinker-7B (all R1). Different-teacher pairs are each of those with OpenThinker3 (QwQ). The statistic is the mean same-wrong share of the same-teacher pairs minus that of the different-teacher pairs. Caveat: every different-teacher pair includes OT3, the second most accurate model, so teacher and partner accuracy are partly confounded.
+- **X3 (accuracy-adjusted ensemble gain).** Reason: the 3-point matching rule left no eligible trios with this model set. This version computes majority-vote gain over the best member for all 35 trios, using the same vote rule as before. It then fits by OLS: gain ~ 1 + [contains both R1 students] + mean member accuracy + accuracy spread. The coefficient on the indicator is the statistic, and negative means less gain, which is what the hypothesis predicts. Caveat: only 5 of the 35 trios contain both R1 students, the trios share members so they are not independent, and the linear accuracy adjustment is a modeling assumption.
+- Inference: item bootstrap with 2,000 resamples, 95% percentile CI, one-sided uncorrected p.
