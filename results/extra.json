@@ -1,0 +1,119 @@
+{
+  "H4": {
+    "same_teacher_diff_arch": {
+      "r1_qwen7b|r1_llama8b": 0.1533
+    },
+    "same_arch_diff_teacher": {
+      "r1_qwen7b|qwen_math7b_it": 0.0875,
+      "ot1_7b|ot3_7b": 0.0484,
+      "qwen25_7b_it|ot1_7b": 0.2038
+    }
+  },
+  "shared_truncation": {
+    "r1_qwen7b|r1_llama8b": {
+      "both_truncated": 6,
+      "a": 13,
+      "b": 22
+    },
+    "r1_qwen7b|qwen_math7b_it": {
+      "both_truncated": 1,
+      "a": 13,
+      "b": 10
+    },
+    "r1_qwen7b|llama31_8b_it": {
+      "both_truncated": 0,
+      "a": 13,
+      "b": 18
+    },
+    "r1_qwen7b|qwen25_7b_it": {
+      "both_truncated": 1,
+      "a": 13,
+      "b": 3
+    },
+    "r1_qwen7b|ot1_7b": {
+      "both_truncated": 3,
+      "a": 13,
+      "b": 34
+    },
+    "r1_qwen7b|ot3_7b": {
+      "both_truncated": 8,
+      "a": 13,
+      "b": 23
+    },
+    "r1_llama8b|qwen_math7b_it": {
+      "both_truncated": 1,
+      "a": 22,
+      "b": 10
+    },
+    "r1_llama8b|llama31_8b_it": {
+      "both_truncated": 4,
+      "a": 22,
+      "b": 18
+    },
+    "r1_llama8b|qwen25_7b_it": {
+      "both_truncated": 0,
+      "a": 22,
+      "b": 3
+    },
+    "r1_llama8b|ot1_7b": {
+      "both_truncated": 4,
+      "a": 22,
+      "b": 34
+    },
+    "r1_llama8b|ot3_7b": {
+      "both_truncated": 10,
+      "a": 22,
+      "b": 23
+    },
+    "qwen_math7b_it|llama31_8b_it": {
+      "both_truncated": 1,
+      "a": 10,
+      "b": 18
+    },
+    "qwen_math7b_it|qwen25_7b_it": {
+      "both_truncated": 0,
+      "a": 10,
+      "b": 3
+    },
+    "qwen_math7b_it|ot1_7b": {
+      "both_truncated": 6,
+      "a": 10,
+      "b": 34
+    },
+    "qwen_math7b_it|ot3_7b": {
+      "both_truncated": 2,
+      "a": 10,
+      "b": 23
+    },
+    "llama31_8b_it|qwen25_7b_it": {
+      "both_truncated": 0,
+      "a": 18,
+      "b": 3
+    },
+    "llama31_8b_it|ot1_7b": {
+      "both_truncated": 3,
+      "a": 18,
+      "b": 34
+    },
+    "llama31_8b_it|ot3_7b": {
+      "both_truncated": 1,
+      "a": 18,
+      "b": 23
+    },
+    "qwen25_7b_it|ot1_7b": {
+      "both_truncated": 1,
+      "a": 3,
+      "b": 34
+    },
+    "qwen25_7b_it|ot3_7b": {
+      "both_truncated": 1,
+      "a": 3,
+      "b": 23
+    },
+    "ot1_7b|ot3_7b": {
+      "both_truncated": 6,
+      "a": 34,
+      "b": 23
+    }
+  }
+}

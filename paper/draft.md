@@ -85,13 +85,21 @@ The reasoning models wrote four to seven times as many tokens as the instruct mo
 
 The anchor's error correlation was 0.25 with OpenThinker-7B and 0.21 with OpenThinker3-7B. Neither hypothesis was supported. For H2, the anchor and OpenThinker-7B were both wrong on 39 problems and gave the same wrong answer on 3 of them. The anchor and OpenThinker3-7B were both wrong on 25 problems and agreed on 3. H3 could not be tested because the three most accurate models span 4 points (93%, 92% and 89%) and no other model is within 5 points of them, so no trio met the 3-point matching rule.
 
-Dropping every problem that either model in a pair truncated gave an H1 estimate of 0.06, so truncation does not explain the result.
+Dropping every problem that either model in a pair truncated gave an H1 estimate of 0.06, so truncation does not explain the result (Robustness 1). Shared truncation was also rare (Robustness 2): the anchor and OpenThinker-7B were both truncated on 4 problems, and the anchor and OpenThinker3-7B on 10. The different-teacher pair shared more truncation, not the same-teacher pair, so shared output length cannot produce a lineage effect here.
+
+By difficulty level (Robustness 3), the H1 estimate was -0.08 on levels 1 and 2 (133 problems), +0.21 on level 3 (105 problems) and +0.07 on levels 4 and 5 (262 problems). The signs do not agree, and each subset is much smaller than the full set, so no level shows a reliable effect.
 
 ## Secondary estimates
 
 The R1 student on Qwen versus OpenThinker3-7B as partners of the anchor (H1b) gave -0.06 (CI -0.27 to 0.15). The original pre-registered contrast, R1 students versus instruct counterparts, gave -0.02 (CI -0.20 to 0.16), with the bias warning above.
 
-Across all 21 pairs, difficulty-adjusted error correlation ranged from 0.01 to 0.41, with a mean of 0.13. Pairs that share a teacher were not the most correlated. R1-Distill-Qwen-7B and Qwen2.5-Math-7B-Instruct (same base, different teacher) had r = 0.09, and OpenThinker-7B and OpenThinker3-7B (same base, different teacher) had r = 0.05. OpenThinker-7B and Qwen2.5-7B-Instruct, which share only the base, had r = 0.20.
+Across all 21 pairs, difficulty-adjusted error correlation ranged from 0.01 to 0.41, with a mean of 0.13 (Figure 1). The most correlated pair, R1-Distill-Qwen-7B and OpenThinker3-7B (r = 0.41), does not share a teacher. Both are Qwen-based and they are the two most accurate models.
+
+**Figure 1.** Difficulty-adjusted error correlation for every pair of the seven models on all 500 problems. Darker cells mean the two models fail together more often than problem difficulty predicts.
+
+H4 (exploratory) compared the same-teacher, different-architecture pair with three same-architecture, different-teacher pairs. The two R1 students had r = 0.15. The three comparison pairs had r = 0.09 (R1-Distill-Qwen-7B and Qwen2.5-Math-7B-Instruct), 0.05 (OpenThinker-7B and OpenThinker3-7B) and 0.20 (OpenThinker-7B and Qwen2.5-7B-Instruct), a mean of 0.11. The same-teacher pair sits inside that range, so sharing a teacher did not make two models more alike than sharing an architecture. Figure 2 shows the same pattern across all pairs: the three pairs trained on DeepSeek-R1 traces fall within the spread of the other pairs at similar accuracy.
+
+**Figure 2.** Error correlation against the mean accuracy of each pair. Circles are the three pairs whose models were both trained on DeepSeek-R1 traces; squares are all other pairs.
 
 ## Exploratory analyses (post hoc)
 
