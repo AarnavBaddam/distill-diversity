@@ -1,4 +1,4 @@
-% Is the Diversity of AI Models an Illusion? Shared Teacher Lineage and Correlated Errors in Distilled Reasoning Models
+﻿% Is the Diversity of AI Models an Illusion? Shared Teacher Lineage and Correlated Errors in Distilled Reasoning Models
 
 Aarnav Baddam
 
@@ -6,7 +6,7 @@ Draft, December 2026
 
 # Abstract
 
-Ensembles of language models help only when the models make different mistakes. Many small open reasoning models are distilled from the same teacher, so a pool that looks diverse because its members use different base architectures may share one source of errors. I tested this in a pre-registered study of seven 7B to 8B models on all 500 MATH-500 problems, run locally at 4-bit precision. The primary test fixed one DeepSeek-R1 student (R1-Distill-Llama-8B) and compared its difficulty-adjusted error correlation with two partners that share a base model and differ only in teacher: OpenThinker-7B (DeepSeek-R1 traces) and OpenThinker3-7B (QwQ-32B traces). Sharing a teacher did not increase error correlation (difference +0.04, 95% CI -0.18 to 0.26, Holm-adjusted p = 0.75) or the share of identical wrong answers (-0.04, CI -0.19 to 0.09). The pre-registered ensemble test could not be run because no trio met the accuracy-matching rule, and a post-hoc, accuracy-adjusted version found no ensemble cost (+0.002, CI -0.004 to 0.009). A second sampling seed showed that a model's own errors agree only weakly across runs (adjusted self-correlation 0.09 to 0.53), so a large part of what looks like a model's error profile is sampling noise. The study rules out a large teacher-lineage effect on this benchmark but cannot detect effects smaller than about 0.2 in correlation.
+Ensembles of language models help only when the models make different mistakes. Many small open reasoning models are distilled from the same teacher, so a pool that looks diverse because its members use different base architectures may share one source of errors. I tested this in a pre-registered study of seven 7B to 8B models on all 500 MATH-500 problems, run locally at 4-bit precision. The primary test fixed one DeepSeek-R1 student (R1-Distill-Llama-8B) and compared its difficulty-adjusted error correlation with two partners that share a base model and differ only in teacher: OpenThinker-7B (DeepSeek-R1 traces) and OpenThinker3-7B (QwQ-32B traces). Sharing a teacher did not increase error correlation (difference +0.04, 95% CI -0.18 to 0.26, Holm-adjusted p = 0.75) or the share of identical wrong answers (-0.04, CI -0.19 to 0.09). The pre-registered ensemble test could not be run because no trio met the accuracy-matching rule, and a post-hoc, accuracy-adjusted version found no ensemble cost (+0.002, CI -0.004 to 0.009). A second sampling seed showed that a model's own errors agree only weakly across runs (adjusted self-correlation 0.09 to 0.35), so a large part of what looks like a model's error profile is sampling noise. The study rules out a large teacher-lineage effect on this benchmark but cannot detect effects smaller than about 0.2 in correlation.
 
 # Introduction
 
@@ -118,13 +118,14 @@ These analyses were added after the primary results were known and carry no mult
 
 ## Sampling noise
 
-Three models were rerun on the 150-problem subset with a second seed. A model's errors on one seed agreed only weakly with its errors on the other.
+Four models were rerun on the 150-problem subset with a second seed. A model's errors on one seed agreed only weakly with its errors on the other.
 
 | Model | Problems | Adjusted self-correlation | Kappa | Accuracy, seed 0 / seed 1 |
 |---|---|---|---|---|
 | R1-Distill-Llama-8B | 150 | 0.31 | 0.62 | 88.7% / 87.3% |
 | OpenThinker-7B | 150 | 0.09 | 0.46 | 80.0% / 78.0% |
-| OpenThinker3-7B | 112 | 0.53 | 0.76 | 94.6% / 93.8% |
+| OpenThinker3-7B | 150 | 0.35 | 0.64 | 91.3% / 92.7% |
+| R1-Distill-Qwen-7B | 150 | 0.27 | 0.58 | 92.7% / 92.0% |
 
 Once difficulty is accounted for, much of which problems a model gets wrong changes from one sample to the next. Correlations between two models are limited by this noise, which lowers the power of any test based on single samples.
 

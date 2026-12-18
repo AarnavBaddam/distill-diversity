@@ -1,4 +1,11 @@
 {
+  "r1_qwen7b": {
+    "n": 150,
+    "r_adj_self": 0.2654,
+    "kappa_self": 0.5763,
+    "acc_seed0": 0.9267,
+    "acc_seed1": 0.92
+  },
   "r1_llama8b": {
     "n": 150,
     "r_adj_self": 0.3111,
@@ -14,10 +21,10 @@
     "acc_seed1": 0.78
   },
   "ot3_7b": {
-    "n": 112,
-    "r_adj_self": 0.5313,
-    "kappa_self": 0.7551,
-    "acc_seed0": 0.9464,
-    "acc_seed1": 0.9375
+    "n": 150,
+    "r_adj_self": 0.3539,
+    "kappa_self": 0.6379,
+    "acc_seed0": 0.9133,
+    "acc_seed1": 0.9267
   }
 }
