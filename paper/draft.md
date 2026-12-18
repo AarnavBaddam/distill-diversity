@@ -152,7 +152,7 @@ Distillation from a shared teacher did not produce measurable shared errors amon
 
 # Data and code
 
-All model outputs, grading code, analysis scripts, simulations and the pre-registration history are public at https://github.com/AarnavBaddam/distill-diversity. The pre-registration was committed before each stage of analysis: v1.0 at commit e4feaa1, amendment v1.1 at commit 3528944 and Addendum A1 at commit ef4931d. An archived copy is available at doi:[DOI PENDING].
+All model outputs, grading code, analysis scripts, simulations and the pre-registration history are public at https://github.com/AarnavBaddam/distill-diversity. The pre-registration was committed before each stage of analysis: v1.0 at commit e4feaa1, amendment v1.1 at commit 3528944 and Addendum A1 at commit ef4931d. An archived copy is available at https://doi.org/10.5281/zenodo.25399042.
 
 # References
 

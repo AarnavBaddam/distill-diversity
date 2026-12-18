@@ -1,5 +1,7 @@
 # Is the Diversity of AI Models an Illusion?
 
+[![DOI](https://zenodo.org/badge/github/1501363102.svg)](https://doi.org/10.5281/zenodo.25399042)
+
 Code, model outputs and pre-registration for a study of whether small reasoning models distilled from the same teacher share errors on MATH-500. The paper draft is in `paper/draft.md`; the pre-registration and its dated amendments are in `PREREGISTRATION.md`.
 
 ## Pre-registration history
