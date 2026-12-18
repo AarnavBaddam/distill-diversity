@@ -1,4 +1,6 @@
-﻿outputs/
-data/
-ollama_serve.log
+﻿data/
 __pycache__/
+ollama_serve.log
+outputs/*.log
+outputs/pilot_*
+paper/*_req.json

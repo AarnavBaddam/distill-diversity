@@ -1,5 +1,5 @@
 ﻿import sys, numpy as np
-sys.path.insert(0, r"C:\Users\Cherr\OneDrive\Documents\Coding\distill-diversity")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from analyze import resid_corr
 rng = np.random.default_rng(3)
 def sim(n):

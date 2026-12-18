@@ -1,5 +1,5 @@
-import sys, numpy as np
-sys.path.insert(0, r"C:\Users\Cherr\OneDrive\Documents\Coding\distill-diversity")
+﻿import sys, numpy as np
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from analyze import resid_corr
 rng = np.random.default_rng(2)
 # columns: 0 anchor (Llama student), 1 same-teacher partner, 2 other-teacher partner, 3-6 others (incl weak instruct)
