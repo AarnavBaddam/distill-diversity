@@ -8,6 +8,7 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{natbib}
+\setlength{\emergencystretch}{3em}
 
 \title{Is the Diversity of AI Models an Illusion?\\Shared Teacher Lineage and Correlated Errors in Distilled Reasoning Models}
 \author{Aarnav Baddam}
@@ -81,7 +82,7 @@ Every model answered all 500 problems of MATH-500 \citep{lightman2023}, a subset
 The original contrast compared the two R1 students (R1-Distill-Qwen-7B and R1-Distill-Llama-8B) with their same-base instruct counterparts. Simulation showed that with only five models to estimate difficulty, two independent models still show $r$ of about 0.20, and that this bias depends on accuracy. The two pairs differ a lot in accuracy, so amendment v1.1 replaced the contrast with an anchored one: fix one model and compare it with two partners of similar accuracy that differ only in teacher. In simulation this contrast had a mean of zero under the null and a false-positive rate of 0.03 to 0.06 at a nominal 0.05.
 
 \begin{itemize}
-\item \textbf{H1} (primary): with R1-Distill-Llama-8B as anchor, $r(\text{anchor}, \text{OpenThinker-7B}) - r(\text{anchor}, \text{OpenThinker3-7B}) > 0$.
+\item \textbf{H1} (primary): with R1-Distill-Llama-8B as anchor, \[ r(\text{anchor}, \text{OpenThinker-7B}) - r(\text{anchor}, \text{OpenThinker3-7B}) > 0. \]
 \item \textbf{H2} (primary): the same contrast for the same-wrong-answer share.
 \item \textbf{H3} (primary): among accuracy-matched trios (member accuracies within 3 points), trios containing both R1 students gain less from majority voting than other trios.
 \item H1b and the original contrast are reported as secondary estimates with confidence intervals only.
