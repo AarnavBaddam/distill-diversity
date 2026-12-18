@@ -6,7 +6,7 @@ Draft, December 2026
 
 # Abstract
 
-Ensembles of language models help only when the models make different mistakes. Many small open reasoning models are distilled from the same teacher, so a pool that looks diverse because its members use different base architectures may share one source of errors. I tested this in a pre-registered study of seven 7B to 8B models on all 500 MATH-500 problems, run locally at 4-bit precision. The primary test fixed one DeepSeek-R1 student (R1-Distill-Llama-8B) and compared its difficulty-adjusted error correlation with two partners that share a base model and differ only in teacher: OpenThinker-7B (DeepSeek-R1 traces) and OpenThinker3-7B (QwQ-32B traces). Sharing a teacher did not increase error correlation (difference +0.04, 95% CI -0.18 to 0.26, Holm-adjusted p = 0.75) or the share of identical wrong answers (-0.04, CI -0.19 to 0.09). The pre-registered ensemble test could not be run because no trio met the accuracy-matching rule, and a post-hoc, accuracy-adjusted version found no ensemble cost (+0.002, CI -0.004 to 0.009). A second sampling seed showed that a model's own errors agree only weakly across runs (adjusted self-correlation 0.09 to 0.35), so a large part of what looks like a model's error profile is sampling noise. The study rules out a large teacher-lineage effect on this benchmark but cannot detect effects smaller than about 0.2 in correlation.
+Ensembles of language models help only when the models make different mistakes. Many small open reasoning models are distilled from the same teacher, so a pool that looks diverse because its members use different base architectures may share one source of errors. I tested this in a pre-registered study of seven 7B to 8B models on all 500 MATH-500 problems, run locally at 4-bit precision. The primary test fixed one DeepSeek-R1 student (R1-Distill-Llama-8B) and compared its difficulty-adjusted error correlation with two partners that share a base model with each other and differ only in teacher: OpenThinker-7B (DeepSeek-R1 traces) and OpenThinker3-7B (QwQ-32B traces). Sharing a teacher did not increase error correlation (difference +0.04, 95% CI -0.18 to 0.26, Holm-adjusted p = 0.75) or the share of identical wrong answers (-0.04, CI -0.19 to 0.09). The pre-registered ensemble test could not be run because no trio met the accuracy-matching rule, and a post-hoc, accuracy-adjusted version found no ensemble cost (+0.002, CI -0.004 to 0.009). A second sampling seed showed that a model's own errors agree only weakly across runs (adjusted self-correlation 0.09 to 0.35), so a large part of what looks like a model's error profile is sampling noise. The study rules out a large teacher-lineage effect on this benchmark but cannot detect effects smaller than about 0.2 in correlation.
 
 # Introduction
 
@@ -26,7 +26,7 @@ The research question is: when two small models are distilled from the same teac
 
 # Methods
 
-The study design, hypotheses and analysis were pre-registered before the main runs (v1.0, frozen 8 December 2026). An amendment (v1.1) was written the same evening, before any pair statistic had been computed on real data, after simulation showed a bias in the original contrast. Analyses added after the results were known are reported separately as exploratory (Addendum A1). The full pre-registration is in the Pre-registration tab of this document.
+The study design, hypotheses and analysis were pre-registered before the main runs (v1.0, frozen 8 December 2026). An amendment (v1.1) was written the same evening, before any pair statistic had been computed on real data, after simulation showed a bias in the original contrast. Analyses added after the results were known are reported separately as exploratory (Addendum A1). The full pre-registration, with its amendment and addendum, is in the public repository (see Data and code).
 
 ## Models
 
@@ -81,7 +81,7 @@ All intervals come from an item-level bootstrap with 10,000 resamples. H1 to H3 
 | Qwen2.5-7B-Instruct | 75.4% | 0.6% | 702 |
 | Llama-3.1-8B-Instruct | 48.4% | 3.6% | 1,158 |
 
-The reasoning models wrote four to seven times as many tokens as the instruct models. Truncation stayed below 7% for every model.
+The reasoning models wrote about four times as many tokens as the instruct models on average (3,000 to 5,000 against 700 to 1,200). Truncation stayed below 7% for every model.
 
 ## Primary tests
 
@@ -91,9 +91,9 @@ The reasoning models wrote four to seven times as many tokens as the instruct mo
 | H2: same-wrong-answer share, same minus different teacher | -0.043 | -0.188 to 0.085 | 0.75 |
 | H3: ensemble gain, trios with both R1 students | not testable | | |
 
-The anchor's error correlation was 0.25 with OpenThinker-7B and 0.21 with OpenThinker3-7B. Neither hypothesis was supported. For H2, the anchor and OpenThinker-7B were both wrong on 39 problems and gave the same wrong answer on 3 of them. The anchor and OpenThinker3-7B were both wrong on 25 problems and agreed on 3. H3 could not be tested because the three most accurate models span 4 points (93%, 92% and 89%) and no other model is within 5 points of them, so no trio met the 3-point matching rule.
+The anchor's error correlation was 0.25 with OpenThinker-7B and 0.21 with OpenThinker3-7B. Neither hypothesis was supported. The raw overlap measures, reported but not tested, point the same way: the anchor and OpenThinker-7B were both wrong on 7.8% of problems (Cohen's kappa 0.46 on correctness), and the anchor and OpenThinker3-7B on 5.0% (kappa 0.48). For H2, the anchor and OpenThinker-7B were both wrong on 39 problems and gave the same wrong answer on 3 of them. The anchor and OpenThinker3-7B were both wrong on 25 problems and agreed on 3. H3 could not be tested because the three most accurate models span 4 points (93%, 92% and 89%) and no other model is within 5 points of them, so no trio met the 3-point matching rule.
 
-Dropping every problem that either model in a pair truncated gave an H1 estimate of 0.06, so truncation does not explain the result (Robustness 1). Shared truncation was also rare (Robustness 2): the anchor and OpenThinker-7B were both truncated on 4 problems, and the anchor and OpenThinker3-7B on 10. The different-teacher pair shared more truncation, not the same-teacher pair, so shared output length cannot produce a lineage effect here.
+Dropping every problem that any of the three models in the H1 contrast truncated, so that both pairs use the same problems, gave an H1 estimate of 0.06, so truncation does not explain the result (Robustness 1). Shared truncation was also rare (Robustness 2): the anchor and OpenThinker-7B were both truncated on 4 problems, and the anchor and OpenThinker3-7B on 10. The different-teacher pair shared more truncation, not the same-teacher pair, so shared output length cannot produce a lineage effect here.
 
 By difficulty level (Robustness 3), the H1 estimate was -0.08 on levels 1 and 2 (133 problems), +0.21 on level 3 (105 problems) and +0.07 on levels 4 and 5 (262 problems). The signs do not agree, and each subset is much smaller than the full set, so no level shows a reliable effect.
 
@@ -152,7 +152,7 @@ Distillation from a shared teacher did not produce measurable shared errors amon
 
 # Data and code
 
-All model outputs, grading code, analysis scripts, simulations and the pre-registration history are public at https://github.com/AarnavBaddam/distill-diversity. The pre-registration was committed before each stage of analysis: v1.0 at commit e4feaa1, amendment v1.1 at commit 3528944 and Addendum A1 at commit ef4931d.
+All model outputs, grading code, analysis scripts, simulations and the pre-registration history are public at https://github.com/AarnavBaddam/distill-diversity. The pre-registration was committed before each stage of analysis: v1.0 at commit e4feaa1, amendment v1.1 at commit 3528944 and Addendum A1 at commit ef4931d. An archived copy is available at doi:[DOI PENDING].
 
 # References
 
