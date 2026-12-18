@@ -16,6 +16,14 @@ Kim et al. (2025) evaluated more than 350 language models on two public leaderbo
 
 The research question is: when two small models are distilled from the same teacher, do they make the same mistakes more often than their accuracy and the difficulty of each problem predict?
 
+# Related work
+
+**Ensemble diversity.** Majority voting helps only when members make different errors (Hansen and Salamon, 1990). Krogh and Vedelsby (1995) showed that ensemble error falls with the disagreement among members, and Kuncheva and Whitaker (2003) compared many measures of that disagreement. For language models, self-consistency (Wang et al., 2023) votes over several samples from one model. This study votes across models instead.
+
+**Correlated errors in language models.** Kim et al. (2025) found substantial error correlation across more than 350 models, driven partly by shared architecture and provider. Goel et al. (2025) proposed a chance-adjusted agreement metric based on overlapping mistakes and found that model errors grow more similar as capability rises. Both studies compare models that differ in many ways at once. This study holds the base model fixed and varies only the teacher.
+
+**Distillation.** Knowledge distillation trains a student to imitate a teacher (Hinton et al., 2015). Stanton et al. (2021) showed that students often do not match their teacher's predictions closely, even when they have the capacity to. If students do not copy their teacher closely, they may not copy its errors either, which fits the null result reported here.
+
 # Methods
 
 The study design, hypotheses and analysis were pre-registered before the main runs (v1.0, frozen 8 December 2026). An amendment (v1.1) was written the same evening, before any pair statistic had been computed on real data, after simulation showed a bias in the original contrast. Analyses added after the results were known are reported separately as exploratory (Addendum A1). The full pre-registration is in the Pre-registration tab of this document.
@@ -152,3 +160,10 @@ All model outputs, grading code, analysis scripts, simulations and the pre-regis
 - DeepSeek-AI (2025). DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948.
 - Guha, E., et al. (2025). OpenThoughts: Data Recipes for Reasoning Models. arXiv:2506.04178.
 - Kim, E., Garg, A., Peng, K., and Garg, N. (2025). Correlated Errors in Large Language Models. ICML 2025. arXiv:2506.07962.
+- Goel, S., Struber, J., Auzina, I. A., et al. (2025). Great Models Think Alike and this Undermines AI Oversight. arXiv:2502.04313.
+- Hansen, L. K., and Salamon, P. (1990). Neural Network Ensembles. IEEE Transactions on Pattern Analysis and Machine Intelligence, 12(10), 993-1001.
+- Hinton, G., Vinyals, O., and Dean, J. (2015). Distilling the Knowledge in a Neural Network. arXiv:1503.02531.
+- Krogh, A., and Vedelsby, J. (1995). Neural Network Ensembles, Cross Validation, and Active Learning. Advances in Neural Information Processing Systems 7.
+- Kuncheva, L. I., and Whitaker, C. J. (2003). Measures of Diversity in Classifier Ensembles and Their Relationship with the Ensemble Accuracy. Machine Learning, 51(2), 181-207.
+- Stanton, S., Izmailov, P., Kirichenko, P., Alemi, A. A., and Wilson, A. G. (2021). Does Knowledge Distillation Really Work? NeurIPS 2021. arXiv:2106.05945.
+- Wang, X., Wei, J., Schuurmans, D., et al. (2023). Self-Consistency Improves Chain of Thought Reasoning in Language Models. ICLR 2023. arXiv:2203.11171.
