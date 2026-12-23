@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/github/1501363102.svg)](https://doi.org/10.5281/zenodo.25399042)
 
-Code, model outputs and pre-registration for a study of whether small reasoning models distilled from the same teacher share errors on MATH-500. The paper draft is in `paper/draft.md`; the pre-registration and its dated amendments are in `PREREGISTRATION.md`.
+Code, model outputs and pre-registration for a study of whether small reasoning models distilled from the same teacher share errors on MATH-500. The current paper is `paper/main.tex` (`paper/main.pdf`), which covers Study 1 and Study 2. `paper/draft.md` is the older Study 1 draft. The Study 1 pre-registration and its dated amendments are in `PREREGISTRATION.md`.
 
 ## Pre-registration history
 
@@ -13,6 +13,11 @@ Code, model outputs and pre-registration for a study of whether small reasoning 
 | Addendum A1, post-hoc exploratory analyses | `ef4931d` |
 
 Study 2 (v2) has its own plan in `PREREGISTRATION_V2.md`, committed before any of its outputs were graded. Its code is in `v2/`.
+
+| Study 2 stage | Commit |
+|---|---|
+| v2.0, before any output was graded | `f26cf8e` |
+| Amendment v2.1, before any pair or ensemble statistic | `2e703fa` |
 
 ## Layout
 
@@ -35,3 +40,14 @@ Study 2 (v2) has its own plan in `PREREGISTRATION_V2.md`, committed before any o
 4. Run `python analyze.py`, `python posthoc.py`, `python seed_ceiling.py` and `python figures.py`.
 
 The included `outputs/` let you skip step 3. Decoding is batched on the server, so regenerated outputs will not match bit for bit.
+
+## Study 2
+
+- `v2/stats_v2.py`: the three test statistics, bootstrap and permutation test. Run it directly for a self-check.
+- `v2/sim_v2.py`, `v2/sim_null_v2.py`, `v2/sim_h23.py`: simulations behind the margins.
+- `v2/grade_v2.py`: grades the published outputs into `v2/data/` (answer classes only, with hashed question ids).
+- `v2/analyze_v2.py`: all pre-registered tests and checks. Writes `results/study2_summary.json`. Runs from `v2/data/` with no downloads.
+- `v2/check_null.py`: post-hoc bias check, not pre-registered.
+- `v2/figures_v2.py`: the two Study 2 figures.
+
+To grade again from scratch, download the sets named in `v2/analyze_v2.py` from https://huggingface.co/mlfoundations-dev, plus MATH-500 and MMLU-Pro for the answer keys, and see the usage line in `v2/grade_v2.py`. It also needs `pyarrow`.

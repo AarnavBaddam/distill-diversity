@@ -18,28 +18,29 @@
 \maketitle
 
 \begin{abstract}
-Ensembles of language models help only when the models make different mistakes. Many small open reasoning models are distilled from the same teacher, so a pool that looks diverse because its members use different base architectures may share one source of errors. I tested this in a pre-registered study of seven 7B to 8B models on all 500 MATH-500 problems, run locally at 4-bit precision. The primary test fixed one DeepSeek-R1 student (R1-Distill-Llama-8B) and compared its difficulty-adjusted error correlation with two partners that share a base model with each other and differ only in teacher: OpenThinker-7B (DeepSeek-R1 traces) and OpenThinker3-7B (QwQ-32B traces). Sharing a teacher did not increase error correlation (difference $+0.04$, 95\% CI $-0.18$ to $0.26$, Holm-adjusted $p = 0.75$) or the share of identical wrong answers ($-0.04$, CI $-0.19$ to $0.09$). The pre-registered ensemble test could not be run because no trio met the accuracy-matching rule, and a post-hoc, accuracy-adjusted version found no ensemble cost ($+0.002$, CI $-0.004$ to $0.009$). A second sampling seed showed that a model's own errors agree only weakly across runs (adjusted self-correlation 0.09 to 0.35), so a large part of what looks like a model's error profile is sampling noise. The study rules out a large teacher-lineage effect on this benchmark but cannot detect effects smaller than about 0.2 in correlation.
+Ensembles of language models help only when the models make different mistakes. Many small open reasoning models are distilled from the same few teachers, so a pool that looks diverse may share one source of errors. I tested this in two pre-registered studies. Study 1 ran seven 7B to 8B models on MATH-500 and compared one DeepSeek-R1 student with two partners that differ in teacher. It found no detectable effect, but its interval was wide (difference in error correlation $+0.04$, 95\% CI $-0.18$ to $0.26$). Study 2 used published outputs from nine students of one base model in a balanced grid of three teachers (Phi-4-reasoning-plus, QwQ-32B, DeepSeek-R1) and three training domains, graded on 1,585 problems from five benchmarks. Its interval is about seven times narrower. Two students of the same teacher, trained on different questions, had more correlated errors than two students of different teachers ($+0.066$, CI $0.037$ to $0.096$, permutation $p = 0.028$), after adjusting for problem difficulty. They also gave the same wrong answer more often (32\% against 26\% of the time when both were wrong), although this second test did not pass its pre-registered permutation check ($p = 0.083$). The effect did not make ensembles measurably worse: three-model votes from one teacher were $0.15$ points less accurate than votes from three teachers (CI $-0.20$ to $0.50$), which rules out a cost of 1.5 points or more. Shared teachers leave a real but small mark on which problems students get wrong, and it is too small to matter for majority voting in this setting.
 \end{abstract}
 
 \section{Introduction}
 
 Combining several models by majority vote is a common way to raise accuracy, and it works best when the members fail on different inputs. A practitioner who builds a pool from models with different architectures, such as one Qwen-based and one Llama-based model, may expect their errors to be close to independent. That expectation may not hold for distilled models. DeepSeek released several small students trained on reasoning traces from DeepSeek-R1 \citep{deepseek2025}, and many community models were trained on the same traces. If students inherit their teacher's mistakes, then two students on different architectures could fail on the same problems, and the pool would be less diverse than it looks.
 
-\citet{kim2025} evaluated more than 350 language models on two public leaderboards and found substantial correlation in their errors: on one leaderboard dataset, when two models both erred they gave the same answer 60\% of the time. Shared architecture and provider drove part of this correlation, and larger, more accurate models had highly correlated errors even across architectures and providers. Leaderboard models differ in many ways at once, so these data cannot separate the effect of the training teacher from the others. This study isolates one factor, the teacher, by comparing models that share a base architecture and differ only in which teacher produced their training traces.
+\citet{kim2025} evaluated more than 350 language models on two public leaderboards and found substantial correlation in their errors: on one leaderboard dataset, when two models both erred they gave the same answer 60\% of the time. Shared architecture and provider drove part of this correlation, and larger, more accurate models had highly correlated errors even across architectures and providers. Leaderboard models differ in many ways at once, so these data cannot separate the effect of the training teacher from the others. This paper isolates one factor, the teacher, by comparing students that share a base model and differ in which teacher produced their training traces.
 
-The research question is: when two small models are distilled from the same teacher, do they make the same mistakes more often than their accuracy and the difficulty of each problem predict?
+The research question is: when two small models are distilled from the same teacher, do they make the same mistakes more often than their accuracy and the difficulty of each problem predict? Study 1 (Sections~\ref{sec:m1} and~\ref{sec:r1}) asked this with models run locally, and its result was too imprecise to separate no effect from a moderate one. Study 2 (Section~\ref{sec:s2}) asked it again with a balanced design, more problems and repeated samples.
 
 \section{Related work}
 
-\paragraph{Ensemble diversity.} Majority voting helps only when members make different errors \citep{hansen1990}. \citet{krogh1995} showed that ensemble error falls with the disagreement among members, and \citet{kuncheva2003} compared many measures of that disagreement. For language models, self-consistency \citep{wang2023} votes over several samples from one model. This study votes across models instead.
+\paragraph{Ensemble diversity.} Majority voting helps only when members make different errors \citep{hansen1990}. \citet{krogh1995} showed that ensemble error falls with the disagreement among members, and \citet{kuncheva2003} compared many measures of that disagreement. For language models, self-consistency \citep{wang2023} votes over several samples from one model. This paper votes across models instead. \citet{turkmen2026} choose ensemble members with a model of their correlated errors; here the question is where part of that correlation comes from.
 
-\paragraph{Correlated errors in language models.} \citet{kim2025} found substantial error correlation across more than 350 models, driven partly by shared architecture and provider. \citet{goel2025} proposed a chance-adjusted agreement metric based on overlapping mistakes and found that model errors grow more similar as capability rises. Both studies compare models that differ in many ways at once. This study holds the base model fixed and varies only the teacher.
+\paragraph{Correlated errors in language models.} \citet{kim2025} found substantial error correlation across more than 350 models, driven partly by shared architecture and provider. \citet{goel2025} proposed a chance-adjusted agreement metric based on overlapping mistakes and found that model errors grow more similar as capability rises. Both studies compare models that differ in many ways at once. This paper holds the base model fixed and varies the teacher.
 
-\paragraph{Distillation.} Knowledge distillation trains a student to imitate a teacher \citep{hinton2015}. \citet{stanton2021} showed that students often do not match their teacher's predictions closely, even when they have the capacity to. If students do not copy their teacher closely, they may not copy its errors either, which fits the null result reported here.
+\paragraph{Distillation.} Knowledge distillation trains a student to imitate a teacher \citep{hinton2015}. \citet{stanton2021} showed that students often do not match their teacher's predictions closely, even when they have the capacity to. If students do not copy their teacher closely, they may copy only some of its errors, which fits the small effect reported here. \citet{li2026} injected a known error into a teacher and found that whether students acquire it depends on the distillation objective. \citet{yang2026} found that tool-use behavior is more similar within a model family than across families, and ran a controlled distillation experiment on that similarity. Neither measures whether students of one teacher fail on the same problems, or what that costs an ensemble.
 
-\section{Methods}
+\section{Study 1: methods}
+\label{sec:m1}
 
-The study design, hypotheses and analysis were pre-registered before the main runs (v1.0, frozen 8 December 2026). An amendment (v1.1) was written the same evening, before any pair statistic had been computed on real data, after simulation showed a bias in the original contrast. Analyses added after the results were known are reported separately as exploratory (Addendum A1). The full pre-registration, with its amendment and addendum, is in the public repository (Section~\ref{sec:data}).
+The Study 1 design, hypotheses and analysis were pre-registered before the main runs (v1.0, frozen 8 December 2026). An amendment (v1.1) was written the same evening, before any pair statistic had been computed on real data, after simulation showed a bias in the original contrast. Analyses added after the results were known are reported separately as exploratory (Addendum A1). The full pre-registration, with its amendment and addendum, is in the public repository (Section~\ref{sec:data}).
 
 \subsection{Models}
 
@@ -90,7 +91,8 @@ The original contrast compared the two R1 students (R1-Distill-Qwen-7B and R1-Di
 
 All intervals come from an item-level bootstrap with 10,000 resamples. H1 to H3 use one-sided tests with Holm correction at $\alpha = 0.05$. A difference in $r$ had to exceed 0.05 to count as meaningful. At 500 problems the simulated standard deviation of the H1 statistic under the null is about 0.08, so the smallest effect the study can detect with 80\% power is about 0.2.
 
-\section{Results}
+\section{Study 1: results}
+\label{sec:r1}
 
 \subsection{Accuracy and truncation}
 
@@ -194,35 +196,134 @@ R1-Distill-Qwen-7B & 150 & 0.27 & 0.58 & 92.7\% / 92.0\% \\
 
 Once difficulty is accounted for, much of which problems a model gets wrong changes from one sample to the next. Correlations between two models are limited by this noise, which lowers the power of any test based on single samples.
 
+\section{Study 2: a balanced teacher-by-domain grid}
+\label{sec:s2}
+
+Study 1 rests on one pair of partners, one sample per problem and one benchmark. Its two partners also differ in training-set size and content as well as in teacher, and its ensemble test could not be run. Study 2 was designed to remove these problems. Its plan was committed before any Study 2 output was graded. Nine students were then graded once to check the grader, and an amendment (v2.1) fixed three problems found there before any pair or ensemble statistic was computed.
+
+\subsection{Students and data}
+
+The OpenThoughts project \citep{guha2025} published the outputs of the students it trained while developing its datasets. I used nine of them, listed in Table~\ref{tab:grid}. Each was trained on 31,600 examples from one domain. Within a domain the question source is the same and the teacher differs. The training files show that all three math students saw the same 3,950 questions, eight answers each, and that the code students share 1,829 of their roughly 2,150 to 2,190 questions. I did not check the overlap for science. That paper describes Qwen2.5-7B-Instruct as the base for these experiments. I did not train these models or generate their outputs, and their weights are no longer public.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Student (teacher, domain) & AIME24 & AMC23 & JEEBench & MATH-500 & MMLU-Pro & No answer \\
+\midrule
+Phi-4, math & 36.7 & 72.0 & 45.2 & 83.8 & 59.6 & 15.1 \\
+Phi-4, code & 33.3 & 69.8 & 46.3 & 81.4 & 60.8 & 8.2 \\
+Phi-4, science & 18.3 & 51.5 & 44.1 & 72.4 & 59.6 & 16.1 \\
+QwQ-32B, math & 43.0 & 83.2 & 56.4 & 92.8 & 64.8 & 3.5 \\
+QwQ-32B, code & 27.0 & 69.0 & 47.0 & 85.8 & 57.8 & 6.0 \\
+QwQ-32B, science & 32.0 & 72.2 & 49.1 & 86.4 & 60.0 & 8.4 \\
+DeepSeek-R1, math & 33.7 & 68.5 & 45.1 & 89.2 & 63.8 & 0.6 \\
+DeepSeek-R1, code & 20.0 & 60.8 & 40.5 & 83.0 & 60.0 & 1.6 \\
+DeepSeek-R1, science & 21.3 & 64.8 & 46.3 & 84.8 & 61.4 & 1.7 \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy of the nine Study 2 students on each benchmark (\%), and the mean share of samples with no final answer.}
+\label{tab:grid}
+\end{table}
+
+I graded every benchmark that all nine students share and that has an open answer key and needs no code execution: AIME24 (30 problems, 10 samples each), AMC23 (40, 10), JEEBench \citep{arora2023} (515, 3), MATH-500 (500, 1) and a 500-problem subset of MMLU-Pro \citep{wang2024} (1 sample). This gives 1,585 problems and 3,245 graded answers per student. GPQA Diamond was left out because access to its answer key is restricted.
+
+Grading followed Study 1, with letter matching for multiple choice and a tolerance of 0.01 for JEEBench numeric answers. The amendment made two changes to it. An explicit final answer outside \verb|\boxed{}| is accepted, because some students often skipped the box on MMLU-Pro (66\% of answers for one of them). And because many hard problems end in loops with no answer, most often for the Phi-4 students, a check on finished answers only was added, with a rule fixed in advance: if the effect vanished there, it would be reported as shared failure to finish rather than shared wrong answers.
+
+\subsection{Tests}
+
+\emph{Same-teacher pairs} are the 9 pairs with one teacher and two training domains. \emph{Different-teacher pairs} are the 18 pairs with two teachers and two training domains. Neither kind of pair shares training questions, and every student appears equally often in each set.
+
+\begin{itemize}
+\item \textbf{H1}, error correlation: mean $r$ over same-teacher pairs minus mean $r$ over different-teacher pairs, with $r$ defined as in Study 1 on error rates averaged over samples.
+\item \textbf{H2}, same wrong answer: the probability that one sample from each student gives the same wrong answer when both are wrong, compared between the two kinds of pair within each problem.
+\item \textbf{H3}, ensemble cost: the accuracy of a three-model plurality vote with one student per domain, for the 6 trios with three teachers minus the 3 trios with one teacher. Each student appears equally often on both sides, so mean member accuracy is identical by construction.
+\end{itemize}
+
+In simulation, H2 was unbiased when students shared nothing but problem difficulty, but differences in student accuracy between teachers pushed H1 up by as much as 0.024 and H3 by as much as 0.013. The plan therefore set margins that the interval must clear (0.03 for H1, 0 for H2, 0.015 for H3) and smallest effects called meaningful (0.05, 0.02 and 0.015). A hypothesis counts as supported if its estimate is meaningful, its Holm-corrected bootstrap $p$ against the margin is below 0.05 and an exact permutation test over the 36 ways of shuffling teacher labels within domains also gives $p < 0.05$. The smallest $p$ that test can give is 0.028. An effect counts as ruled out at a meaningful size if the 95\% interval lies below that size.
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrl}
+\toprule
+Test & Estimate & 95\% CI & Holm $p$ & Permutation $p$ & Outcome \\
+\midrule
+H1: error correlation & $+0.066$ & $0.037$ to $0.096$ & 0.014 & 0.028 & supported \\
+H2: same wrong answer & $+0.060$ & $0.042$ to $0.078$ & $<0.001$ & 0.083 & inconclusive \\
+H3: ensemble cost & $+0.0015$ & $-0.0020$ to $0.0050$ & 1.00 & 0.19 & ruled out \\
+\bottomrule
+\end{tabular}
+\caption{Study 2 primary tests. Holm $p$ is against the margin for each test. Outcomes follow the pre-registered decision rule.}
+\label{tab:s2}
+\end{table}
+
+\paragraph{Students of one teacher fail together more often.} The mean difficulty-adjusted error correlation was 0.139 for same-teacher pairs and 0.073 for different-teacher pairs (Table~\ref{tab:s2}, Figure~\ref{fig:grid}). The true teacher labels gave the largest difference of all 36 possible labelings. The estimate was positive on all five benchmarks and for all three teachers (Figure~\ref{fig:forest}). It was largest for Phi-4 ($+0.10$, CI $0.06$ to $0.15$) and similar for QwQ-32B ($+0.05$, CI $0.01$ to $0.10$) and DeepSeek-R1 ($+0.05$, CI $0.01$ to $0.09$).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_grid.png}
+\caption{Difficulty-adjusted error correlation for every pair of the nine Study 2 students. Outlined blocks are same-teacher pairs.}
+\label{fig:grid}
+\end{figure}
+
+\paragraph{They may also agree on the wrong answer.} When both students were wrong, same-teacher pairs gave the same wrong answer 32.3\% of the time and different-teacher pairs 26.3\%, on the 764 problems where both could be measured. The bootstrap interval excludes zero, but 3 of the 36 labelings did at least this well, so the pre-registered rule calls this inconclusive.
+
+\paragraph{The ensemble cost is negligible.} Votes across three teachers were correct 69.7\% of the time and votes within one teacher 69.6\%. The interval rules out a cost of 1.5 points and reaches at most 0.5 points.
+
+\paragraph{Robustness.} The effect did not come from shared failure to finish: on finished answers only (1,221 problems) it was $+0.073$ (CI $0.038$ to $0.109$), which clears the margin. The estimate stayed between 0.05 and 0.07 when dropping every problem with a missing answer (827 problems), using one sample per problem, or replacing students with alternative runs (Figure~\ref{fig:forest}). In three of these four checks the interval excludes zero but its lower end falls below the 0.03 margin. An alternative set of runs matters because the main DeepSeek-R1 outputs come from a different evaluation batch from the others. For two of the three DeepSeek-R1 students a run from the same batch exists, and using it gave $+0.056$ (CI $0.027$ to $0.086$). A simulation fitted to the real data after the fact, with no shared errors beyond difficulty, gave a mean H1 of 0.004, so bias explains little of the estimate.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_forest.png}
+\caption{Study 2 estimate for H1 on all problems, on each benchmark and under each robustness check. The dashed line is the pre-registered margin.}
+\label{fig:forest}
+\end{figure}
+
+\paragraph{Shared questions matter at least as much.} Students trained on the same questions by different teachers were also more alike than students that shared neither ($+0.085$, CI $0.055$ to $0.116$ in $r$, and $+0.021$, CI $0.005$ to $0.038$ in same wrong answers).
+
+\paragraph{Across base models.} A secondary analysis crossed teacher with architecture, using two Llama students (R1-Distill-Llama-8B and a Llama 8B student of OpenThoughts3 data) and two Qwen students (OpenThinker-7B and a student of the same OpenThoughts3 data). On 1,085 problems, pairs that share a teacher were not more correlated than pairs that do not ($-0.03$, CI $-0.09$ to $0.04$). This matches Study 1. The first version of this paper said that no QwQ-32B student existed on a non-Qwen base at this size, which was wrong. These four students also differ in training data and size, so the comparison is less controlled than the grid.
+
 \section{Discussion}
 
-On MATH-500, sharing a teacher did not make small distilled models fail on the same problems or give the same wrong answers more often than difficulty predicts, and it did not reduce the benefit of majority voting. The confidence intervals are wide, so the study rules out a large lineage effect (a difference in $r$ of about 0.2 or more), not a small one.
+The two studies agree once their precision is considered. Study 1 could only rule out a difference in $r$ of about 0.26 or more, and the Study 2 estimate of 0.066 lies well inside its interval. With about seven times the precision, a teacher effect appears: students of one teacher get the same problems wrong more often than difficulty predicts, even when they were trained on questions from different domains.
 
-The sampling-noise result helps explain why. At temperature 0.6, a model's error on a given problem is partly random. Two models can only share errors to the extent that each model's errors are stable, and for OpenThinker-7B they were barely stable at all. Error-correlation studies that use one sample per problem may mix this randomness with real shared failure modes. Studies of model diversity would gain more from several samples per problem than from more problems.
+The effect is small next to the noise in single samples. Split-half correlations put the stability of a student's own difficulty-adjusted errors at 0.09 to 0.42 in Study 2, close to the 0.09 to 0.35 seen across seeds in Study 1. Much of which problems a small model gets wrong changes from sample to sample, which limits how much any two models can share.
 
-For practice, the results suggest that on competition math, an ensemble of small reasoning models from the same teacher loses little diversity compared with one built from different teachers. Accuracy differences and difficulty explain most of the overlap.
+For practice, choosing ensemble members from different teachers did not buy measurable accuracy here. A pool of students from one teacher voted as well as a pool from three, to within half a point. Training questions deserve at least as much attention as teachers, because sharing them raised error correlation by a similar amount. The case for different teachers is stronger where a shared wrong answer is itself the harm, for example when agreement between models is read as evidence that an answer is right.
+
+The effect was found among students of one base model. Neither Study 1 nor the crossover in Study 2 detected it between a Llama student and a Qwen student. Both comparisons are imprecise and less controlled, so whether a teacher's mark carries across base models remains open.
 
 \section{Limitations}
 
 \begin{itemize}
-\item One benchmark of free-form math problems. Multiple-choice tasks, where wrong answers come from a fixed set of distractors, may behave differently.
-\item Seven models, all 7B to 8B and quantized to 4 bits, which changes outputs slightly from the full-precision models.
-\item The second teacher (QwQ-32B) has no student on a non-Qwen architecture at this size, so the cross-architecture comparison exists only for DeepSeek-R1.
-\item One sample per problem for the primary analysis. The power analysis shows that effects smaller than about 0.2 in correlation could not be detected.
-\item Few problems where both models are wrong (25 to 39 per pair), which makes the wrong-answer comparison imprecise.
-\item Batched decoding on the inference server means outputs are not bit-for-bit reproducible.
+\item Study 2 has three teachers and nine students on one base model. The permutation test can only just reach significance with this many, so replication with more teachers matters more than more problems.
+\item I did not train the Study 2 students or generate their outputs. Their settings come from the published files, and the weights are no longer available to check.
+\item The DeepSeek-R1 students were evaluated in a different batch from the others. The check with same-batch runs covers two of the three.
+\item ``Teacher'' covers everything about a teacher's traces, including length and style, not only its mistakes. The teachers' own errors were not measured, so the studies show that students of one teacher err alike, not that they copy the teacher's errors.
+\item The margins were chosen by simulation before the data were graded, but the grading rule was amended after seeing per-student accuracies. No pair or ensemble statistic had been computed at that point.
+\item Study 1 used 4-bit models, one benchmark and one sample per problem, and had few problems where both models were wrong (25 to 39 per pair).
+\item All models have 7B to 8B parameters. Larger students may behave differently.
 \end{itemize}
 
 \section{Conclusion}
 
-Distillation from a shared teacher did not produce measurable shared errors among small reasoning models on MATH-500. The main source of overlap in errors was problem difficulty, and a large part of each model's error pattern was sampling noise. A follow-up with several samples per problem would be the most direct way to detect smaller lineage effects.
+Distillation from a shared teacher makes small reasoning models fail on the same problems slightly more often than difficulty predicts. The effect was too small for a seven-model study to detect and clear in a balanced grid of nine students. It did not reduce the accuracy of majority voting by a meaningful amount. The diversity of these models is partly an illusion, but in this setting the illusion costs an ensemble little.
 
 \section{Data and code}
 \label{sec:data}
 
-All model outputs, grading code, analysis scripts, simulations and the pre-registration history are public at \url{https://github.com/AarnavBaddam/distill-diversity}. The pre-registration was committed before each stage of analysis: v1.0 at commit \texttt{e4feaa1}, amendment v1.1 at commit \texttt{3528944} and Addendum A1 at commit \texttt{ef4931d}. An archived copy is available at \href{https://doi.org/10.5281/zenodo.25399042}{doi:10.5281/zenodo.25399042}.
+All Study 1 model outputs, the graded answers for Study 2, grading code, analysis scripts, simulations and the pre-registration history are public at \url{https://github.com/AarnavBaddam/distill-diversity}. The pre-registration was committed before each stage of analysis: v1.0 at commit \texttt{e4feaa1}, amendment v1.1 at commit \texttt{3528944} and Addendum A1 at commit \texttt{ef4931d}. For Study 2, the plan is commit \texttt{f26cf8e} and amendment v2.1 is commit \texttt{2e703fa}. The Study 2 student outputs are published by the OpenThoughts project at \url{https://huggingface.co/mlfoundations-dev}. An archived copy of the Study 1 release is available at \href{https://doi.org/10.5281/zenodo.25399042}{doi:10.5281/zenodo.25399042}.
+
+\section*{Use of AI tools}
+
+Claude (Anthropic) was used to write code, run analyses and draft text under the author's direction. The author is responsible for the content.
 
 \begin{thebibliography}{99}
+\bibitem[Arora et~al.(2023)]{arora2023} D.~Arora, H.~G. Singh, and Mausam. Have LLMs advanced enough? A challenging problem solving benchmark for large language models. In \emph{EMNLP}, 2023. arXiv:2305.15074.
 \bibitem[DeepSeek-AI(2025)]{deepseek2025} DeepSeek-AI. DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. arXiv:2501.12948, 2025.
 \bibitem[Goel et~al.(2025)]{goel2025} S.~Goel, J.~Struber, I.~A. Auzina, et~al. Great models think alike and this undermines AI oversight. arXiv:2502.04313, 2025.
 \bibitem[Guha et~al.(2025)]{guha2025} E.~Guha et~al. OpenThoughts: Data recipes for reasoning models. arXiv:2506.04178, 2025.
@@ -232,9 +333,13 @@ All model outputs, grading code, analysis scripts, simulations and the pre-regis
 \bibitem[Kim et~al.(2025)]{kim2025} E.~Kim, A.~Garg, K.~Peng, and N.~Garg. Correlated errors in large language models. In \emph{ICML}, 2025. arXiv:2506.07962.
 \bibitem[Krogh and Vedelsby(1995)]{krogh1995} A.~Krogh and J.~Vedelsby. Neural network ensembles, cross validation, and active learning. In \emph{Advances in Neural Information Processing Systems 7}, 1995.
 \bibitem[Kuncheva and Whitaker(2003)]{kuncheva2003} L.~I. Kuncheva and C.~J. Whitaker. Measures of diversity in classifier ensembles and their relationship with the ensemble accuracy. \emph{Machine Learning}, 51(2):181--207, 2003.
+\bibitem[Li et~al.(2026)]{li2026} X.~Li, H.~Jiang, A.~Wang, Y.~Zhang, and C.~Yuen. ErrOPD: When does on-policy distillation transfer teacher errors? arXiv:2605.08737, 2026.
 \bibitem[Lightman et~al.(2023)]{lightman2023} H.~Lightman, V.~Kosaraju, Y.~Burda, et~al. Let's verify step by step. arXiv:2305.20050, 2023.
 \bibitem[Stanton et~al.(2021)]{stanton2021} S.~Stanton, P.~Izmailov, P.~Kirichenko, A.~A. Alemi, and A.~G. Wilson. Does knowledge distillation really work? In \emph{NeurIPS}, 2021. arXiv:2106.05945.
+\bibitem[Turkmen et~al.(2026)]{turkmen2026} Y.~Turkmen, B.~Buyukates, and M.~Bastopcu. Don't always pick the highest-performing model: An information theoretic view of LLM ensemble selection. arXiv:2602.08003, 2026.
 \bibitem[Wang et~al.(2023)]{wang2023} X.~Wang, J.~Wei, D.~Schuurmans, et~al. Self-consistency improves chain of thought reasoning in language models. In \emph{ICLR}, 2023. arXiv:2203.11171.
+\bibitem[Wang et~al.(2024)]{wang2024} Y.~Wang, X.~Ma, G.~Zhang, et~al. MMLU-Pro: A more robust and challenging multi-task language understanding benchmark. In \emph{NeurIPS Datasets and Benchmarks}, 2024. arXiv:2406.01574.
+\bibitem[Yang et~al.(2026)]{yang2026} C.~Yang, Y.~Zhang, Z.~Wen, T.~Gong, J.~Liu, Q.~Chu, and N.~Yu. When agents look the same: Quantifying distillation-induced similarity in tool-use behaviors. arXiv:2604.21255, 2026.
 \end{thebibliography}
 
 \end{document}
