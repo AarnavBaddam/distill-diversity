@@ -12,6 +12,8 @@ Code, model outputs and pre-registration for a study of whether small reasoning 
 | Amendment v1.1, before any pair statistic on real data | `3528944` |
 | Addendum A1, post-hoc exploratory analyses | `ef4931d` |
 
+Study 2 (v2) has its own plan in `PREREGISTRATION_V2.md`, committed before any of its outputs were graded. Its code is in `v2/`.
+
 ## Layout
 
 - `run_eval.py`: runs one Ollama model on MATH-500 and appends one JSON row per problem to `outputs/<tag>.jsonl`.
